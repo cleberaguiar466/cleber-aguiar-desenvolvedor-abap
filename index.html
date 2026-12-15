@@ -24,14 +24,55 @@ video{display:block;width:100%;max-height:640px;background:#091219;border-radius
          style="position:absolute;left:0;bottom:0;width:325.24%;max-width:none;height:auto;display:block"
          loading="lazy">
   </figure>
-</details><details><summary>Testes com ABAP Unit</summary><p>Os testes verificaram a rejeição de entrada vazia e de duas vigências sobrepostas de CBS. Para testar a sobreposição, foram usados dados isolados em uma tabela de teste. A mensagem de sobreposição na tela do report ficou fora da validação registrada.</p>
-<figure>
-  <img src="teste-abap-unit.png"
-       alt="Tela do SAP com indicador verde e a mensagem de processamento de dois métodos de teste ABAP Unit da classe ZRT_CL_CALC"
-       style="display:block;max-width:100%;height:auto;border-radius:.5rem"
-       loading="lazy">
-  <figcaption>Execução no SAP GUI com dois métodos de teste processados.</figcaption>
-</figure>
+</details>
+<details>
+  <summary>Testes automatizados com ABAP Unit</summary>
+
+  <p>Foram desenvolvidos dois testes automatizados para verificar se o simulador identifica e rejeita situações que poderiam gerar cálculos tributários incorretos.</p>
+
+  <h3>Teste 1 — Dados de entrada vazios</h3>
+
+  <p>Simulamos uma tentativa de cálculo sem dados de entrada, verificando se o sistema rejeita a operação.</p>
+
+  <figure>
+    <img src="abap-unit-01-entrada-vazia.png"
+      alt="Código do teste automatizado de entrada vazia"
+      style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+      loading="lazy">
+    <figcaption>O teste verifica se o simulador retorna a exceção INVALID_INPUT ao receber uma estrutura de entrada vazia.</figcaption>
+  </figure>
+
+  <h3>Teste 2 — Sobreposição de vigências da CBS</h3>
+
+  <p>Simulamos uma situação em que duas parametrizações da CBS estão válidas para a mesma data, impedindo uma determinação inequívoca da regra tributária.</p>
+
+  <figure>
+    <img src="abap-unit-02-sobreposicao-vigencias-preparacao.png"
+      alt="Preparação dos dados tributários conflitantes"
+      style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+      loading="lazy">
+    <figcaption>Criação de dados fictícios em um ambiente isolado de teste, sem alterar as parametrizações reais do banco de dados.</figcaption>
+  </figure>
+
+  <figure>
+    <img src="abap-unit-02-sobreposicao-vigencias-validacao.png"
+      alt="Execução e validação do teste de sobreposição de vigências"
+      style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+      loading="lazy">
+    <figcaption>Execução da simulação para 01/01/2027 e verificação automática da exceção OVERLAPPING_VALIDITY.</figcaption>
+  </figure>
+
+  <h3>Resultado dos testes automatizados</h3>
+
+  <p><strong>Dois testes executados sem falhas reportadas.</strong> Os cenários validam a rejeição de entradas vazias e de parametrizações tributárias conflitantes.</p>
+
+  <figure>
+    <img src="abap-unit-03-resultado-testes-automatizados.png"
+      alt="Resultado da execução dos dois métodos de teste no SAP"
+      style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+      loading="lazy">
+    <figcaption>Execução do ABAP Unit no SAP: uma classe de teste e dois métodos de teste processados, com indicador verde.</figcaption>
+  </figure>
 </details></section></main>
 <footer>Cleber da Gama Aguiar · Projetos SAP ABAP · <a href="https://www.linkedin.com/in/cleber-aguiar-desenvolvedor-abap/">LinkedIn</a></footer></html>
 
