@@ -14,7 +14,87 @@ video{display:block;width:100%;max-height:640px;background:#091219;border-radius
        alt="Tela do SAP com 10 unidades a R$ 100,00 e as datas de comparação 08/12/2026 e 01/01/2027"
        style="display:block; max-width:100%; height:auto; border-radius:.5rem;">
 </section><section id="resultado"><h2>Resultado no ALV</h2><figure><img src="resultado-alv.png" width="600" style="display:block;max-width:100%;height:auto;border-radius:.5rem" alt="Grade do SAP com quatro tributos. A CBS subiu de R$ 9,00 para R$ 90,00, diferença de R$ 81,00. Os demais tributos ficaram estáveis."></figure><p>O cenário usa 10 unidades a R$ 100,00 cada. Os demais tributos apresentaram variação de R$ 0,00 nesse teste.</p><table><caption>Comparação da CBS exibida no ALV</caption><thead><tr><th scope="col">08/12/2026</th><th scope="col">01/01/2027</th><th scope="col">Diferença</th></tr></thead><tbody><tr><td>R$ 9,00</td><td>R$ 90,00</td><td>R$ 81,00</td></tr></tbody></table><div class="chart" aria-hidden="true"><div><label>Dezembro de 2026 · R$ 9,00</label><div class="bar before"></div></div><div><label>Janeiro de 2027 · R$ 90,00</label><div class="bar after"></div></div></div></section>
-<section id="abap"><h2>Como o programa funciona</h2><ol><li>O report <code>ZRT_SIMULADOR</code> recebe os dados da operação e as duas datas de referência.</li><li>O método público <code>CALCULATE</code>, da classe <code>ZRT_CL_CALC</code>, valida as entradas, determina a base e calcula os tributos com os parâmetros válidos para cada data.</li><li>O report cruza os resultados por tributo e moeda e apresenta os valores e a diferença com a classe <code>CL_SALV_TABLE</code>.</li></ol></section>
+<section id="abap">
+  <h2>Arquitetura da solução</h2>
+
+  <p>A solução foi desenvolvida em ABAP OO, separando a entrada de dados, o cálculo tributário, a determinação dos parâmetros e a apresentação dos resultados.</p>
+
+  <div style="max-width:720px;margin:2rem auto;text-align:center">
+
+    <div style="background:#1d3039;border:1px solid #405963;border-radius:.7rem;padding:1rem">
+      <strong style="color:#86efac">Entrada de dados</strong><br>
+      <code>ZRT_SIMULADOR</code><br>
+      Recebe os dados da operação e as duas datas de referência.
+    </div>
+
+    <div style="font-size:1.8rem;color:#86efac">↓</div>
+
+    <div style="background:#1d3039;border:1px solid #405963;border-radius:.7rem;padding:1rem">
+      <strong style="color:#86efac">Processamento tributário</strong><br>
+      <code>ZRT_CL_CALC</code><br>
+      Valida os dados, determina a base de cálculo e calcula os tributos.
+
+      <div style="margin:1rem 0;padding:1rem;background:#142a25;border:1px solid #347d58;border-radius:.5rem">
+        <strong>Determinação dos parâmetros</strong><br>
+        <code>ZRT_CL_CONFIG → GET_ALIQUOTA</code><br>
+        ↕ Consulta por tributo e vigência<br>
+        <code>ZRT_T_PARAM</code><br>
+        Retorna a parametrização válida à classe de cálculo.
+      </div>
+
+      Retorna os resultados dos dois cenários ao programa.
+    </div>
+
+    <div style="font-size:1.8rem;color:#86efac">↓</div>
+
+    <div style="background:#1d3039;border:1px solid #405963;border-radius:.7rem;padding:1rem">
+      <strong style="color:#86efac">Comparação dos cenários</strong><br>
+      <code>ZRT_SIMULADOR</code><br>
+      Consolida os resultados e calcula as diferenças por tributo e moeda.
+    </div>
+
+    <div style="font-size:1.8rem;color:#86efac">↓</div>
+
+    <div style="background:#142a25;border:1px solid #347d58;border-radius:.7rem;padding:1rem">
+      <strong style="color:#86efac">Resultado comparativo</strong><br>
+      <code>CL_SALV_TABLE</code><br>
+      Apresenta os resultados em um relatório ALV.
+    </div>
+
+  </div>
+
+  <details>
+    <summary>Evidências da implementação ABAP</summary>
+
+    <h3>Programa executável e classe de cálculo</h3>
+    <figure>
+      <img src="arquitetura-01-programa-executavel.png"
+        alt="Integração do programa executável com a classe de cálculo"
+        style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+        loading="lazy">
+      <figcaption>Instanciação da classe ZRT_CL_CALC e chamada do método CALCULATE.</figcaption>
+    </figure>
+
+    <h3>Integração entre classes</h3>
+    <figure>
+      <img src="arquitetura-02-integracao-entre-classes.png.webp"
+        alt="Integração entre as classes de cálculo e configuração"
+        style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+        loading="lazy">
+      <figcaption>A classe de cálculo delega a determinação dos parâmetros tributários à classe ZRT_CL_CONFIG.</figcaption>
+    </figure>
+
+    <h3>Determinação da alíquota vigente</h3>
+    <figure>
+      <img src="arquitetura-03-determinacao-aliquota.png"
+        alt="Consulta ABAP SQL à tabela de parametrização tributária"
+        style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+        loading="lazy">
+      <figcaption>Consulta à tabela ZRT_T_PARAM, com validação de parâmetros ausentes e vigências sobrepostas.</figcaption>
+    </figure>
+
+  </details>
+</section>
 <section id="testes"><h2>Validação no SAP</h2><details open><summary>Comparação com datas iguais</summary><p>O ALV apresentou diferença de R$ 0,00 nos quatro tributos.</p></details><details>
   <summary>Parâmetro ausente</summary>
   <p>Ao executar a simulação com a data comparativa de 09/12/2030, o SAP informou que não encontrou o parâmetro tributário para esse cenário.</p>
