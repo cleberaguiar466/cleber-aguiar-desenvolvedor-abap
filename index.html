@@ -137,7 +137,35 @@ video{display:block;width:100%;max-height:640px;background:#091219;border-radius
 
     <p>A sobreposição de períodos é identificada pelo método <code>GET_ALIQUOTA</code> e verificada por meio de testes automatizados com ABAP Unit.</p>
   </details>
-</section><section id="testes"><h2>Validação no SAP</h2><details open><summary>Comparação com datas iguais</summary><p>O ALV apresentou diferença de R$ 0,00 nos quatro tributos.</p></details><details>
+</section>
+<section id="testes">
+  <h2>Validação no SAP</h2>
+
+  <details open>
+    <summary>Comparação com datas iguais</summary>
+
+    <p>Para validar a consistência do comparativo, executamos a simulação utilizando a mesma data de referência nos dois cenários: 08/12/2026.</p>
+
+    <p><strong style="color:#86efac">✅ Aprovado:</strong> diferença de R$ 0,00 nos quatro tributos.</p>
+
+    <figure>
+      <img src="validacao-01-datas-iguais-cenarios.png"
+        alt="Cálculo tributário dos dois cenários com datas iguais"
+        style="display:block;max-width:100%;height:auto;border-radius:.5rem"
+        loading="lazy">
+      <figcaption>Resultado detalhado dos dois cenários, com alíquotas e valores tributários idênticos.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="validacao-01-datas-iguais-alv.png"
+        alt="ALV com diferença zero nos quatro tributos"
+        style="display:block;width:430px;max-width:100%;height:auto;border-radius:.5rem"
+        loading="lazy">
+      <figcaption>Resultado comparativo no ALV: todos os tributos classificados como Sem alteração.</figcaption>
+    </figure>
+
+  </details>
+  <details>
   <summary>Parâmetro ausente</summary>
   <p>Ao executar a simulação com a data comparativa de 09/12/2030, o SAP informou que não encontrou o parâmetro tributário para esse cenário.</p>
   <figure style="position:relative;overflow:hidden;width:100%;max-width:420px;aspect-ratio:420/50">
